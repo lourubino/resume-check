@@ -1,0 +1,46 @@
+# A made-up resume for trying the tool. Every person, company and number here is invented.
+# Build and check it:  python check.py build examples/sample_resume.yaml --pages 1
+cv:
+  name: Jordan Lee
+  headline: Operations Manager | Process Improvement | Logistics
+  location: Columbus, OH
+  email: jordan.lee@example.com
+  phone: "+1-614-555-0142"
+  sections:
+    Summary:
+      - "Operations manager who cuts cost and delay out of warehouse and delivery work. Led a regional team through a new warehouse system, cut late deliveries by a third, and trains new supervisors in lean methods."
+    Skills:
+      - label: Operations
+        details: "Process improvement, lean and Six Sigma, inventory control, vendor management, KPI reporting"
+      - label: Systems
+        details: "SAP, Microsoft Excel, Power BI, Salesforce, SQL"
+      - label: Leadership
+        details: "Change management, stakeholder communication, cross-functional teams, hiring and training"
+    Experience:
+      - company: Northwind Logistics
+        position: Operations Manager
+        location: Columbus, OH
+        start_date: 2021-03
+        end_date: present
+        highlights:
+          - "**Cut late deliveries by a third** by redesigning the pick-and-pack flow and adding daily KPI reviews with shift leads."
+          - "**Moved three warehouses to a new inventory system** with no missed customer orders during the switch."
+          - "**Saved $400K a year** by renegotiating freight contracts and consolidating carriers."
+      - company: Contoso Retail
+        position: Shift Supervisor
+        location: Dayton, OH
+        start_date: 2017-06
+        end_date: 2021-02
+        highlights:
+          - "**Raised order accuracy to 99.5%** by introducing barcode checks at packing stations."
+          - "**Trained 40+ new hires** on safety and picking standards."
+    Education:
+      - institution: Ohio State University
+        area: Business Administration
+        degree: BS
+        start_date: 2013-09
+        end_date: 2017-05
+    Certifications:
+      - "Lean Six Sigma Green Belt (2022). OSHA 30-Hour General Industry (2020)."
+design:
+  theme: classic

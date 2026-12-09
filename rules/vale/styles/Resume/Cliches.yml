@@ -1,0 +1,25 @@
+extends: existence
+message: "Cliche or filler on a resume: '%s'"
+level: warning
+ignorecase: true
+tokens:
+  - passionate
+  - results[- ]driven
+  - results[- ]oriented
+  - proven track record
+  - leverag(e|ed|ing)
+  - spearhead(ed|ing)?
+  - synergy
+  - cutting[- ]edge
+  - utiliz(e|ed|ing)
+  - orchestrat(e|ed|ing)
+  - championed
+  - delve
+  - seamless(ly)?
+  - robust
+  - best practices
+  - demonstrated ability
+  - responsible for
+  - helped
+  - various
+  - successfully

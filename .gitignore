@@ -1,0 +1,14 @@
+.venv/
+.venv-rm/
+.venv-ai/
+vendor/
+node/node_modules/
+node/package-lock.json
+__pycache__/
+.gpu.lock
+*.log
+examples/build/
+examples/out-*/
+*.scorecard.md
+*.scorecard.json
+postings/

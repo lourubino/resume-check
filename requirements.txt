@@ -1,0 +1,8 @@
+# Main tools (Python 3.12). Pinned to the versions this was tested with on 2026-12-08.
+pymupdf==2.2
+pdfminer.six==20260107
+docling==2.157.0
+language-tool-python==3.4.0
+scikit-learn==1.9.1
+rendercv[full]==2.8
+python-jobspy==1.5.0

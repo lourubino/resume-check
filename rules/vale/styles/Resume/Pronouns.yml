@@ -1,0 +1,5 @@
+extends: existence
+message: "Pronoun on a resume: '%s'"
+level: error
+ignorecase: false
+tokens: ['\bI\b', '\b[Ww]e\b', '\b[Oo]ur\b', '\b[Mm]y\b', '\b[Hh]e\b', '\b[Hh]is\b']

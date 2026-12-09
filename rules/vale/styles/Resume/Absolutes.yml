@@ -1,0 +1,5 @@
+extends: existence
+message: "Absolute word, true only if literally true: '%s'"
+level: suggestion
+ignorecase: true
+tokens: [every, all, always, never, entire, complete, any]
