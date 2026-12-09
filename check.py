@@ -36,7 +36,7 @@ def row(name, status, detail):
 
 def flat(text):
     """PDF text as running prose: rejoin words split at line ends and lines inside a paragraph."""
-    return re.sub(r"[ \t]*\n[ \t]*", " ", re.sub(r"-\n(?=[a-z])", "-", text))
+    return re.sub(r"[ \t]*\n[ \t]*", " ", re.sub(r"-[ \t]*\n(?=[A-Za-z])", "-", text))
 
 
 # ---------- checks ----------
@@ -59,7 +59,44 @@ def check_text(pdf, pages_expected):
     pos = alt.find(name) if name else -1
     out.append(row("name reading order", "PASS" if 0 <= pos < 120 else "WARN",
                    f"'{name}' is {'near the top' if 0 <= pos < 120 else 'NOT near the top'} of pdfminer's reading order (character {pos}; a headline above it is fine)"))
+    out += check_whitespace(d)
     return text, name, out
+
+
+def check_whitespace(d):
+    """Two white-space faults: a thin last page, and paragraphs that end on a line of one or two words."""
+    pages = [[b for b in p.get_text("dict")["blocks"] if b.get("lines")] for p in d]
+    top = min(b["bbox"][1] for bl in pages for b in bl)
+    # the text area ends where the fullest page ends (a one-page resume is judged against its own page)
+    bottom = max(max(b["bbox"][3] for b in bl) for bl in (pages[:-1] or pages))
+    last = max(b["bbox"][3] for b in pages[-1])
+    fill = (last - top) / max(bottom - top, 1)
+    out = []
+    if len(d) > 1:
+        st = "FAIL" if fill < T["last_page_fill_min"] else ("WARN" if fill < T["last_page_fill_good"] else "PASS")
+        out.append(row("white space: last page", st, f"page {len(d)} is {fill:.0%} full (under {T['last_page_fill_min']:.0%} fails, "
+                       f"under {T['last_page_fill_good']:.0%} warns)" + ("" if st == "PASS" else f". If it will not fill with true material, cut to {len(d) - 1} page(s)")))
+    else:
+        blank = (d[0].rect.height - last) / d[0].rect.height
+        out.append(row("white space: page bottom", "WARN" if blank > T["one_page_blank_max"] else "PASS",
+                       f"{blank:.0%} of the page is blank below the last line (over {T['one_page_blank_max']:.0%} warns)"))
+    # ponytail: an orphan = a short last line (2 words or fewer, under a quarter of the column) right after a near-full line
+    # in the same block; ceiling = a layout that puts each wrapped line in its own block is not caught
+    sizes = collections.Counter(round(s["size"], 1) for bl in pages for b in bl for l in b["lines"] for s in l["spans"] if s["text"].strip())
+    body = sizes.most_common(1)[0][0] if sizes else 0
+    orphans = []
+    for bl in pages:
+        lines = [(l["bbox"][2] - l["bbox"][0], "".join(s["text"] for s in l["spans"]).strip()) for b in bl for l in b["lines"]]
+        col = max((w for w, _ in lines), default=1)
+        for b in bl:
+            # headings are set larger than body text: skip them
+            ls = [(l["bbox"][2] - l["bbox"][0], "".join(s["text"] for s in l["spans"]).strip()) for l in b["lines"]
+                  if max(s["size"] for s in l["spans"]) <= body * 1.05]
+            ls = [x for x in ls if x[1]]
+            orphans += [t for (pw, _), (w, t) in zip(ls, ls[1:]) if len(t.split()) <= 2 and w < 0.25 * col and pw >= 0.85 * col]
+    out.append(row("white space: one-word lines", "WARN" if len(orphans) > T["orphan_lines_max"] else "PASS",
+                   f"{len(orphans)} paragraph(s) end on a line of one or two words" + (": " + ", ".join(f"'{o}'" for o in orphans[:12]) if orphans else "")))
+    return out
 
 
 def check_openresume(pdf):
@@ -296,6 +333,7 @@ def fetch(search, n, out):
 
 def selftest():
     assert flat("tested, production-\ndeployed code\nnext line") == "tested, production-deployed code next line"
+    assert flat("plain- \nEnglish emails") == "plain-English emails"
     assert {f.strip() for f in FIG.findall("grew 33x to $6.4M with 150+ APIs and 40% less")} == {"33x", "$6.4M", "150+", "40%"}
     assert "change management" in ngrams("Led change management.") and "node.js" in ngrams("Built node.js, c++.") and "c++" in ngrams("Built node.js, c++.")
     assert line_key("Position Id: 7c55ab") == line_key("Position Id: a9b8") == "position id"

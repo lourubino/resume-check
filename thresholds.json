@@ -4,7 +4,11 @@
   "text_kept_min": 0.95,
   "ats_check_min": 95,
   "typos_max": 0,
-  "ai_score_min": 0.90,
+  "ai_score_min": 0.9,
   "posting_top_terms": 30,
-  "postings_top_phrases": 40
+  "postings_top_phrases": 40,
+  "last_page_fill_min": 0.5,
+  "last_page_fill_good": 0.67,
+  "one_page_blank_max": 0.15,
+  "orphan_lines_max": 0
 }

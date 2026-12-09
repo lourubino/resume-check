@@ -1,6 +1,6 @@
 # resume-check
 
-One command runs a resume PDF through eleven checks, built on open-source tools, and writes one scorecard. Every resume is held to the same limits, so you can compare versions, or compare your resume with someone else's, and get the same answer each time.
+One command runs a resume PDF through thirteen checks, built on open-source tools, and writes one scorecard. Every resume is held to the same limits, so you can compare versions, or compare your resume with someone else's, and get the same answer each time.
 
 ```
 python check.py my-resume.pdf --pages 1
@@ -13,6 +13,8 @@ python check.py my-resume.pdf --pages 1
 | Page count | PyMuPDF | the PDF has a different number of pages than `--pages` |
 | Text extraction | PyMuPDF and pdfminer.six | fewer than 150 words come out, or the second reader loses more than 5% of them (a scanned or image PDF) |
 | Contact details | built in | no email or phone number in the body text |
+| White space: last page | PyMuPDF | the last page of a multi-page resume is under half full. Warns under two-thirds. A one-page resume warns when over 15% of the page is blank at the bottom |
+| White space: one-word lines | PyMuPDF | warns when a paragraph or bullet ends on a line of one or two words, which wastes a line and looks unfinished |
 | Name reading order | pdfminer.six | warns when the name is not near the top of the text a parser reads |
 | Applicant-tracking parse | [OpenResume](https://github.com/xitanggg/open-resume) parser | no name or no jobs found. Warns when a job has no title or date |
 | AI pipeline reader | [Docling](https://github.com/docling-project/docling) | a figure ($2M, 40%, 150+) or a job header goes missing in the converted text |
